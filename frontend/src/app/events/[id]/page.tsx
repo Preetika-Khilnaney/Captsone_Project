@@ -91,7 +91,7 @@ export default function EventDetailView({ params }: { params: Promise<{ id: stri
           </div>
           <div className={styles.metaCard}>
             <span className={styles.metaLabel}>Event Window</span>
-            <span className={styles.metaValue}>{eventStartSec.toFixed(1)}s – {eventEndSec.toFixed(1)}s</span>
+            <span className={styles.metaValue}>{eventStartSec.toFixed(1)}s to {eventEndSec.toFixed(1)}s</span>
           </div>
           <div className={styles.metaCard}>
             <span className={styles.metaLabel}>Total Tracks</span>

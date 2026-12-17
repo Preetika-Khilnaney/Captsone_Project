@@ -180,7 +180,7 @@ function CauseCard({ cause, rank }: { cause: DisplayCause; rank: 'primary' | num
             className={styles.corroBadge}
             style={{ background: 'rgba(148,163,184,0.12)', color: '#94a3b8', borderColor: 'rgba(148,163,184,0.3)' }}
           >
-            generic possibility — not derived from this event&apos;s telemetry
+            generic possibility, not derived from this event&apos;s telemetry
           </span>
         </div>
       ) : (cause.corroborated_by.length > 0 || cause.lag_seconds != null) && (
@@ -208,7 +208,7 @@ function RootCauseSection({ rootCause }: { rootCause: FullCausalResult['root_cau
   return (
     <div className={styles.rootCauseWrap}>
       <h3 className={styles.subTitle} style={{ margin: '0 0 2px' }}>
-        Root Cause Analysis — Top {causes.length} Ranked Reasons
+        Root Cause Analysis: Top {causes.length} Ranked Reasons
       </h3>
       <CauseCard cause={causes[0]} rank="primary" />
       {causes.length > 1 && (
@@ -396,7 +396,7 @@ export default function CausalPanel({ eventId, onSeekFrame }: { eventId: string;
     <div className={styles.panel}>
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <div className={styles.panelHeader}>
-        <h2 className={styles.sectionTitle}>Causal Reasoning — Why did this happen?</h2>
+        <h2 className={styles.sectionTitle}>Causal Reasoning: Why Did This Happen?</h2>
         <div className={styles.actions}>
           <button className={styles.actionBtn} onClick={runCausal} disabled={causalLoading}>
             {causalLoading ? 'Analyzing…' : causal ? 'Re-run Causal Analysis' : 'Run Causal Analysis'}
@@ -438,20 +438,20 @@ export default function CausalPanel({ eventId, onSeekFrame }: { eventId: string;
 
       {/* ── Tab bar ───────────────────────────────────────────────────────── */}
       {hasFullResult && (
-        <div style={{ display: 'flex', gap: 4, marginBottom: 14, borderBottom: '1px solid var(--border)', paddingBottom: 4 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16, borderBottom: '1.5px solid var(--border)', paddingBottom: 12 }}>
           {(['graph', 'narrative', 'events', 'methods', 'sitrep'] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               style={{
-                padding: '4px 14px',
-                borderRadius: '6px 6px 0 0',
-                border: 'none',
+                padding: '6px 16px',
+                borderRadius: 999,
+                border: activeTab === tab ? '1px solid var(--color-active)' : '1px solid transparent',
                 background: activeTab === tab ? 'var(--color-active)' : 'transparent',
-                color: activeTab === tab ? '#fff' : 'var(--text-muted)',
+                color: activeTab === tab ? '#fff' : 'var(--text-main)',
                 cursor: 'pointer',
-                fontWeight: activeTab === tab ? 700 : 400,
-                fontSize: '0.8rem',
+                fontWeight: 600,
+                fontSize: '0.82rem',
               }}
             >
               {tab === 'graph' ? '🔗 Graph' : tab === 'narrative' ? '📖 Narrative' : tab === 'events' ? '📋 Events' : tab === 'methods' ? '🔬 Methods' : '📄 SitRep'}
@@ -540,7 +540,7 @@ export default function CausalPanel({ eventId, onSeekFrame }: { eventId: string;
                         <td>{e.lag_frames}f ({e.lag_seconds}s)</td>
                         <td>{e.support_count}/{e.available_methods}</td>
                         <td>{formatConf(e.final_confidence)}</td>
-                        <td>{e.p_value?.toFixed(3) ?? '—'}</td>
+                        <td>{e.p_value?.toFixed(3) ?? 'N/A'}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -555,7 +555,7 @@ export default function CausalPanel({ eventId, onSeekFrame }: { eventId: string;
       {/* ── NARRATIVE TAB (SES: State → Event → State) ───────────────────── */}
       {hasFullResult && activeTab === 'narrative' && (
         <div className={styles.causalResult}>
-          <h3 className={styles.subTitle}>Causal Narrative — State → Event → State</h3>
+          <h3 className={styles.subTitle}>Causal Narrative: State → Event → State</h3>
           {causal.ses_narrative ? (
             <SESNarrativeView ses={causal.ses_narrative} />
           ) : (
@@ -665,7 +665,7 @@ export default function CausalPanel({ eventId, onSeekFrame }: { eventId: string;
             <p>GES provides score-based structural evidence (BIC).</p>
             <p>CausalForest estimates heterogeneous treatment effects (braking → outcome speed).</p>
             <p>CycleNet: not available as a pip package.</p>
-            <p style={{ marginTop: 6, fontStyle: 'italic' }}>Results are ranked hypotheses supporting — not proving — physical causality.</p>
+            <p style={{ marginTop: 6, fontStyle: 'italic' }}>Results are ranked hypotheses supporting, not proving, physical causality.</p>
           </div>
         </div>
       )}
@@ -680,7 +680,7 @@ export default function CausalPanel({ eventId, onSeekFrame }: { eventId: string;
             <>
               {sitrep.status === 'no_key' && (
                 <div className={styles.emptyState}>
-                  No LLM API key configured (<code>$LLM_API_KEY</code>) — showing the structured evidence packet only.
+                  No LLM API key configured (<code>$LLM_API_KEY</code>). Showing the structured evidence packet only.
                 </div>
               )}
               {sitrep.status === 'llm_error' && (
@@ -699,7 +699,7 @@ export default function CausalPanel({ eventId, onSeekFrame }: { eventId: string;
                         {en.colour ? `${en.colour} ` : ''}{en.class} <strong>{en.object_id}</strong> decelerated
                         sharply then its track ended at {en.exit_s}s
                         {en.nearest_at_exit && (
-                          <> — nearest entity at that instant: {en.nearest_at_exit.class} {en.nearest_at_exit.object_id} ({en.nearest_at_exit.distance_m} m away)</>
+                          <>; nearest entity at that instant: {en.nearest_at_exit.class} {en.nearest_at_exit.object_id} ({en.nearest_at_exit.distance_m} m away)</>
                         )}
                       </span>
                     </div>

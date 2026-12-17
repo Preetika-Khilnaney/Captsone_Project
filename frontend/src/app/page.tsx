@@ -8,6 +8,21 @@ import {
   getCropUrl, getCsvUrl, getSourceStreamUrl,
 } from '@/lib/api';
 import VideoAnnotator, { VideoAnnotatorHandle } from '@/components/VideoAnnotator';
+import Illustration from '@/components/Illustration';
+
+// Pointer parallax: expose the pointer position (-1..1) to the tile's
+// illustration layers as --px / --py.
+function onTileMove(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+  el.style.setProperty('--py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+}
+function onTileLeave(e: React.PointerEvent<HTMLElement>) {
+  e.currentTarget.style.setProperty('--px', '0');
+  e.currentTarget.style.setProperty('--py', '0');
+}
+const parallax = { onPointerMove: onTileMove, onPointerLeave: onTileLeave };
 import styles from './page.module.css';
 
 const PRE_BUFFER = 4.0;
@@ -66,7 +81,7 @@ function FeedPlayer({ source, events, csvData }: FeedPlayerProps) {
         <span className={styles.feedChip}>{extracted.length} event{extracted.length !== 1 ? 's' : ''}</span>
         {firstEvt && (
           <Link href={`/events/${firstEvt.Event_ID}`} className={styles.feedAnalyze}>
-            Analyze →
+            Analyze ↗
           </Link>
         )}
       </div>
@@ -159,11 +174,85 @@ export default function Dashboard() {
     : sources.length <= 4  ? styles.feedGrid4
     : styles.feedGrid6;
 
+  const extractedEvents = allEvents.filter(e => e.Status === 'Extracted');
+  const latestEvent = extractedEvents[extractedEvents.length - 1];
+  const fmt = (n: number) => (loading ? '··' : String(n).padStart(2, '0'));
+
   return (
     <div className={styles.dashboard}>
 
+      {/* ── 0. HERO BENTO ── */}
+      <section className={styles.bento} aria-label="Overview">
+        <a href="#feeds" className={`${styles.tile} ${styles.tileFeeds}`} {...parallax}>
+          <span className={styles.notch} aria-hidden><span className={styles.arrowBtn}>↗</span></span>
+          <h2 className={styles.tileTitle}>Camera<br />Feeds</h2>
+          <span className={styles.vStat}>{fmt(sources.length)} live</span>
+          <Illustration name="camera" className={styles.illoCamera} />
+        </a>
+
+        <div className={styles.stack}>
+          <a href="#events" className={`${styles.tile} ${styles.tileEvents}`} {...parallax}>
+            <span className={styles.vStat}>{fmt(allEvents.length)} evt</span>
+            <Illustration name="car" className={styles.illoCar} />
+          </a>
+          <a href="#entities" className={`${styles.tile} ${styles.tileEntities}`} {...parallax}>
+            <span className={styles.notchLeft} aria-hidden><span className={styles.arrowBtn}>↗</span></span>
+            <span className={styles.tileCount}>{fmt(allCrops.length)}</span>
+            <h3 className={styles.tileTitleSm}>Entities</h3>
+          </a>
+        </div>
+
+        {latestEvent ? (
+          <Link href={`/events/${latestEvent.Event_ID}`} className={`${styles.tile} ${styles.tileCausal}`} {...parallax}>
+            <span className={styles.notch} aria-hidden><span className={styles.arrowBtn}>↗</span></span>
+            <span className={styles.pixelTag}>
+              <span className={styles.tagDot} /> Causal AI
+            </span>
+            <h2 className={styles.tileTitle}>What<br />caused it?</h2>
+            <span className={styles.glassLabel}><small>Latest incident</small>{latestEvent.Event_ID.replace('EVT_', '')}</span>
+            <Illustration name="bolt" className={styles.illoBolt} />
+          </Link>
+        ) : (
+          <Link href="/upload" className={`${styles.tile} ${styles.tileCausal}`} {...parallax}>
+            <span className={styles.notch} aria-hidden><span className={styles.arrowBtn}>↗</span></span>
+            <span className={styles.pixelTag}>
+              <span className={styles.tagDot} /> Causal AI
+            </span>
+            <h2 className={styles.tileTitle}>What<br />caused it?</h2>
+            <span className={styles.glassLabel}><small>No incidents yet</small>Run a clip</span>
+            <Illustration name="bolt" className={styles.illoBolt} />
+          </Link>
+        )}
+
+        <div className={styles.stack}>
+          <Link href="/upload" className={`${styles.tile} ${styles.tileWelcome}`}>
+            <p>
+              Welcome to the operations center. Every camera feed, tracked entity and
+              incident lives here, from raw frames to causal explanations.
+            </p>
+            <p>Drop in a new clip to get started.</p>
+            <span className={styles.chevron} aria-hidden><span className={styles.arrowBtn}>→</span></span>
+          </Link>
+          <Link href="/search" className={`${styles.tile} ${styles.tileSearch}`} {...parallax}>
+            <h3 className={styles.tileTitleSm}>Find anyone</h3>
+            <Illustration name="magnifier" className={styles.illoMag} />
+          </Link>
+        </div>
+      </section>
+
+      <section className={styles.heroRow}>
+        <h1 className={styles.heroHeadline}>
+          Unpack every incident with <span className={styles.heroMark}>causal</span> video intelligence
+        </h1>
+        <div className={styles.pillCloud} aria-hidden>
+          {['YOLO11 + OpenVINO', 'BoT-SORT Tracking', 'Homography', 'PCMCI+', 'LiNGAM', 'GES', 'Causal Forest', 'SigLIP Search', 'LanceDB', 'LLM SitRep'].map((t, i) => (
+            <span key={t} className={styles.pill} style={{ ['--i' as string]: i }}>{t}</span>
+          ))}
+        </div>
+      </section>
+
       {/* ── 1. CAMERA FEEDS ── */}
-      <section className={styles.section}>
+      <section className={styles.section} id="feeds">
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>Camera Feeds</h2>
           <span className={styles.countBadge}>{sources.length} source{sources.length !== 1 ? 's' : ''}</span>
@@ -191,7 +280,7 @@ export default function Dashboard() {
       </section>
 
       {/* ── 2. DETECTED ENTITIES ── */}
-      <section className={styles.section}>
+      <section className={styles.section} id="entities">
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>Detected Entities</h2>
           <span className={styles.countBadge}>{allCrops.length} total</span>
@@ -215,7 +304,7 @@ export default function Dashboard() {
       </section>
 
       {/* ── 3. EVENTS LOG ── */}
-      <section className={styles.section}>
+      <section className={styles.section} id="events">
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>Events Log</h2>
           <Link href="/upload" className={styles.detailLink}>+ New Run</Link>
@@ -242,9 +331,9 @@ export default function Dashboard() {
                 {allEvents.map(event => (
                   <tr key={event.Event_ID}>
                     <td><span className={styles.cellId}>{event.Event_ID}</span></td>
-                    <td>{sources.find(s => s.Video_ID === event.Video_ID)?.Label || '—'}</td>
+                    <td>{sources.find(s => s.Video_ID === event.Video_ID)?.Label || 'N/A'}</td>
                     <td>{event.Trigger_Time.toFixed(1)}s</td>
-                    <td>{event.Duration_s ? `${event.Duration_s.toFixed(1)}s` : '—'}</td>
+                    <td>{event.Duration_s ? `${event.Duration_s.toFixed(1)}s` : 'N/A'}</td>
                     <td><StatusBadge status={event.Status} /></td>
                     <td>
                       <Link href={`/events/${event.Event_ID}`} className={styles.btnAction} onClick={e => e.stopPropagation()}>

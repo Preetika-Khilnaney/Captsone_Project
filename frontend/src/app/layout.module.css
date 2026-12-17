@@ -1,23 +1,33 @@
 .container {
-  display: flex;
   height: 100vh;
   width: 100vw;
   overflow: hidden;
 }
 
-.sidebar {
-  width: 260px;
-  background-color: var(--bg-panel);
-  border-right: 1px solid var(--border-color);
+.shell {
+  height: 100%;
   display: flex;
   flex-direction: column;
+  padding: 18px 22px 22px;
+  max-width: 1680px;
+  margin: 0 auto;
 }
 
+/* The big white "browser" panel. Its top-left corner sits under the logo
+   tile; the nav bar above it fills the rest of the top edge, so the
+   top-right corner is square and the nav's notch flows into it. */
 .mainContent {
   flex: 1;
-  background-color: var(--bg-main);
+  min-height: 0;
+  background: var(--bg-shell);
+  border-radius: var(--radius-xl) 0 var(--radius-xl) var(--radius-xl);
   overflow-y: auto;
   position: relative;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 30px 60px -40px rgba(37, 70, 160, 0.35);
+}
+
+@media (max-width: 720px) {
+  .shell { padding: 10px; }
 }

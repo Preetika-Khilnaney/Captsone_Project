@@ -1,0 +1,169 @@
+.header {
+  --notch: 28px;
+  display: flex;
+  align-items: stretch;
+  height: 74px;
+  flex-shrink: 0;
+}
+
+/* Logo sits on the gradient, in the notch carved out of the shell */
+.logo {
+  width: 84px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+  transition: transform 0.25s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.logoIllo {
+  display: block;
+  width: 58px;
+  height: 50px;
+}
+
+.logo:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.nav {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 22px 0 30px;
+  background: var(--bg-shell);
+  border-radius: var(--notch) var(--notch) 0 0;
+}
+
+/* Concave corner joining the nav to the panel below, left of the nav */
+.nav::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--notch) * -1);
+  bottom: 0;
+  width: var(--notch);
+  height: var(--notch);
+  background: radial-gradient(circle at 0 0, transparent calc(var(--notch) - 0.5px), var(--bg-shell) var(--notch));
+  pointer-events: none;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navLink {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  white-space: nowrap;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.navLink:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* Active link → chunky pixel word, like a game cartridge label */
+.active {
+  color: var(--color-active);
+  font-weight: 600;
+  position: relative;
+}
+
+.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--blue-grad);
+}
+
+.active:hover {
+  color: var(--color-active);
+}
+
+.right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--border-focus);
+  background: #fff;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 0 3px rgba(15, 159, 110, 0.18);
+}
+
+@keyframes blink {
+  to { opacity: 0.25; }
+}
+
+.cta {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-grad);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(47, 107, 255, 0.55);
+}
+
+@media (max-width: 1000px) {
+  .brand, .status { display: none; }
+  .nav { gap: 24px; }
+  .links { gap: 22px; }
+}
+
+@media (max-width: 640px) {
+  .logo { width: 64px; }
+  .cta { display: none; }
+  .nav { padding: 0 16px; }
+}

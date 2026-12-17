@@ -292,7 +292,7 @@ export default function CausalGraphD3({ result, onSeekFrame, onHoverEvent }: Pro
   if (nodes.length === 0) {
     return (
       <div className={styles.emptyState}>
-        No relationship graph available — re-run causal analysis to generate one.
+        No relationship graph available. Re-run causal analysis to generate one.
       </div>
     );
   }
@@ -446,8 +446,8 @@ export default function CausalGraphD3({ result, onSeekFrame, onHoverEvent }: Pro
       <div className={styles.graphLegend}>
         <span style={{ color: '#2563eb' }}>● entity</span>
         <span style={{ color: '#ef4444' }}>● collision/contact</span>
-        <span style={{ color: '#ef4444' }}>— causes</span>
-        <span style={{ color: '#f97316' }}>— supports</span>
+        <span style={{ color: '#ef4444' }}>→ causes</span>
+        <span style={{ color: '#f97316' }}>→ supports</span>
         <span style={{ color: '#64748b' }}>- - precedes (event↔event)</span>
         <span style={{ color: '#8b5cf6' }}>·· statistical link (entity↔entity)</span>
         <span style={{ color: '#94a3b8' }}>·· involved in (entity↔event)</span>

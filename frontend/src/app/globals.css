@@ -1,31 +1,74 @@
+/* ───────────────────────────────────────────────────────────────
+   Theme: "Pixel Bento" — warm butter → mint gradient canvas,
+   white rounded panels with notched corners, pastel bento cards,
+   big geometric display type and pixel-font accents.
+   ─────────────────────────────────────────────────────────────── */
+
 :root {
-  --bg-main: #0a0a0c;
-  --bg-panel: #141417;
-  --bg-panel-hover: #1c1c21;
-  
-  --text-main: #e0e0e0;
-  --text-muted: #8b8b93;
-  --text-accent: #ffffff;
-  
-  --border-color: #27272a;
-  --border-focus: #3f3f46;
-  
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-  --color-active: #3b82f6;
-  
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Canvas + surfaces */
+  --bg-main: #ffffff;
+  --bg-canvas: linear-gradient(135deg, #e3edff 0%, #f3f7ff 38%, #dce9ff 70%, #b7d0ff 100%);
+  --bg-shell: #fbfdff;
+  --bg-panel: #ffffff;
+  --bg-panel-hover: #f3f7fd;
+  --bg-sunken: #f1f5fb;
+  --bg-card: #f7f9fd;
+
+  /* Blue tint family for cards */
+  --pastel-lavender: #e8eeff;
+  --pastel-butter: #e2f0ff;
+  --pastel-peach: #edf1fa;
+  --pastel-mint: #dcf2fb;
+  --pastel-sky: #e6f3ff;
+  --pastel-pink: #fde8ea;
+
+  --blue-grad: linear-gradient(135deg, #2f6bff 0%, #4f8bff 55%, #7fb2ff 100%);
+  --blue-grad-soft: linear-gradient(135deg, #dbe7ff 0%, #c6dcff 100%);
+
+  /* Ink */
+  --text-main: #1e2a44;
+  --text-muted: #66728a;
+  --text-accent: #0f1b3d;
+  --ink: #0f1b3d;
+
+  --border-color: #e2e8f3;
+  --border-focus: #c9d4e6;
+  --border: var(--border-color);
+
+  /* Signals */
+  --color-success: #0f9f6e;
+  --color-warning: #c27c0e;
+  --color-danger: #dc3c46;
+  --color-active: #2f6bff;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgba(15, 27, 61, 0.04), 0 8px 24px -12px rgba(15, 27, 61, 0.14);
+  --shadow-lift: 0 2px 4px rgba(15, 27, 61, 0.05), 0 18px 40px -18px rgba(37, 84, 200, 0.35);
+
+  /* Type */
+  --font-sans: 'DM Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-pixel: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  background: #eef4ff;
 }
 
 body {
-  background-color: var(--bg-main);
+  background: var(--bg-canvas);
+  background-attachment: fixed;
   color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -37,7 +80,7 @@ a {
   box-sizing: border-box;
 }
 
-button, input {
+button, input, select, textarea {
   font-family: inherit;
   color: inherit;
 }
@@ -46,18 +89,50 @@ h1, h2, h3, h4, h5, h6, p {
   margin: 0;
 }
 
-/* Scrollbar aesthetic */
+::selection {
+  background: #cfe0ff;
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-main);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: var(--radius-sm);
+  background: var(--border-focus);
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--border-focus);
+  background-color: #9fb0cc;
+}
+
+/* Illustrations (components/Illustration.tsx) */
+.illo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.illo [data-depth] {
+  transform: translate(calc(var(--px, 0) * var(--d) * 1px), calc(var(--py, 0) * var(--d) * 1px));
+  transition: transform 0.5s cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

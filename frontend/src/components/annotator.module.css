@@ -37,7 +37,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(20,20,23,1) 100%);
+  background: #0f1b3d;
   border-top: 1px solid rgba(255,255,255,0.06);
 }
 
@@ -63,7 +63,7 @@
 .timeDisplay {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.8rem;
-  color: var(--text-muted, #8b8b93);
+  color: #a39d92;
   white-space: nowrap;
   min-width: 90px;
 }
@@ -136,11 +136,11 @@
 }
 
 .jumpBtn {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  color: #3b82f6;
-  padding: 5px 12px;
-  border-radius: 4px;
+  background: #4f8bff;
+  border: 1px solid #4f8bff;
+  color: #fff;
+  padding: 5px 13px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   font-family: inherit;
@@ -150,16 +150,15 @@
 }
 
 .jumpBtn:hover {
-  background: rgba(59, 130, 246, 0.3);
-  box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+  background: #6b9dff;
 }
 
 .toggleBtn {
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--text-muted, #8b8b93);
-  padding: 5px 12px;
-  border-radius: 4px;
+  color: #a39d92;
+  padding: 5px 13px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   font-family: inherit;
@@ -170,13 +169,13 @@
 
 .toggleBtn:hover {
   background: rgba(0, 0, 0, 0.6);
-  color: var(--text-main, #e0e0e0);
+  color: #f4f1ea;
 }
 
 .toggleBtn.active {
-  border-color: var(--color-active, #3b82f6);
-  color: #fff;
-  background: rgba(59, 130, 246, 0.2);
+  border-color: #9cc2ff;
+  color: #9cc2ff;
+  background: rgba(156, 194, 255, 0.12);
 }
 
 /* ── Event Indicator Bar ───────────────────────────────────── */
@@ -184,15 +183,15 @@
   padding: 6px 16px;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-muted, #8b8b93);
-  background: rgba(255,255,255,0.02);
+  color: #a39d92;
+  background: #16224a;
   border-top: 1px solid rgba(255,255,255,0.04);
   text-align: center;
   transition: all 0.3s;
 }
 
 .eventIndicator.eventActive {
-  color: var(--color-success, #10b981);
-  background: rgba(16, 185, 129, 0.08);
+  color: #9cc2ff;
+  background: rgba(156, 194, 255, 0.1);
   border-top-color: rgba(16, 185, 129, 0.2);
 }

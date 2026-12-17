@@ -203,7 +203,7 @@ const VideoAnnotator = forwardRef<VideoAnnotatorHandle, VideoAnnotatorProps>(
 
         {isSourceVideo && (
           <div className={`${styles.eventIndicator} ${inEvent ? styles.eventActive : ''}`}>
-            {inEvent ? '● Currently viewing extracted event window' : '○ Outside event window — annotations inactive'}
+            {inEvent ? '● Currently viewing extracted event window' : '○ Outside event window, annotations inactive'}
           </div>
         )}
       </div>
